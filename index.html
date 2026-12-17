@@ -1,65 +1,73 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>luuga</title>
-<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#fff}header{display:flex;gap:8px;align-items:center;padding:10px;border-bottom:1px solid #ddd;position:sticky;top:0;background:#fff;z-index:5}.logo{font-size:26px;font-weight:900;color:#16a34a}.search{flex:1;display:flex;min-width:0}.search input{flex:1;min-width:0;padding:10px;border:1px solid #ccc}.search button{background:#16a34a;color:#fff;border:0;padding:0 16px;font-weight:bold}.wrap{display:flex;max-width:1000px;margin:auto}nav{width:150px;padding:12px}nav button{display:block;width:100%;padding:12px;margin-bottom:8px;background:#fff;border:1px solid #eee;text-align:left}nav button.active{background:#dcfce7;border-left:4px solid #16a34a;font-weight:bold}main{flex:1;padding:12px;min-width:0}.card{border:1px solid #e5e5e5;padding:14px;margin-bottom:12px}.avatar{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:22px;background:#16a34a;object-fit:cover;vertical-align:middle}input,textarea{width:100%;padding:12px;border:1px solid #ccc;margin:8px 0}.btn{background:#16a34a;color:#fff;border:0;padding:12px 18px;font-weight:bold}.btn2{background:#fff;color:#16a34a;border:1px solid #16a34a;padding:10px;margin:2px}.small{color:#666;font-size:13px}.chat{border:1px solid #ddd;height:320px;overflow:auto;padding:12px;background:#f9fff9}.msg{max-width:75%;padding:10px;margin:8px 0;clear:both}.eu{background:#16a34a;color:#fff;float:right}.ele{background:#e5e5e5;float:left}.linha{display:flex;gap:8px}.linha input{flex:1}video{width:100%;max-height:420px;background:#000;margin-top:10px}
+<style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:#fff}header{display:flex;gap:8px;align-items:center;padding:10px;border-bottom:1px solid #ddd;position:sticky;top:0;background:#fff;z-index:5}.logo{font-size:26px;font-weight:900;color:#16a34a}.search{flex:1;display:flex;min-width:0}.search input{flex:1;min-width:0;padding:10px;border:1px solid #ccc}.search button{background:#16a34a;color:#fff;border:0;padding:0 16px;font-weight:bold}.wrap{display:flex;max-width:1000px;margin:auto}nav{width:150px;padding:12px}nav button{display:block;width:100%;padding:12px;margin-bottom:8px;background:#fff;border:1px solid #eee;text-align:left}nav button.active{background:#dcfce7;border-left:4px solid #16a34a;font-weight:bold}main{flex:1;padding:12px;min-width:0}.card{border:1px solid #e5e5e5;padding:14px;margin-bottom:12px}.avatar{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:22px;background:#16a34a;object-fit:cover;vertical-align:middle}input,textarea{width:100%;padding:12px;border:1px solid #ccc;margin:8px 0}.btn{background:#16a34a;color:#fff;border:0;padding:12px 18px;font-weight:bold}.btn2{background:#fff;color:#16a34a;border:1px solid #16a34a;padding:10px;margin:2px}.btnAcomp{background:#16a34a;color:#fff;border:0;padding:9px 14px;font-weight:bold;margin-left:8px}.btnAcomp.on{background:#e5e5e5;color:#111}.selo{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#16a34a;color:#fff;align-items:center;justify-content:center;font-size:12px;font-weight:900;vertical-align:middle}.small{color:#666;font-size:13px}.chat{border:1px solid #ddd;height:320px;overflow:auto;padding:12px;background:#f9fff9}.msg{max-width:75%;padding:10px;margin:8px 0;clear:both}.eu{background:#16a34a;color:#fff;float:right}.ele{background:#e5e5e5;float:left}.linha{display:flex;gap:8px}.linha input{flex:1}video{width:100%;max-height:420px;background:#000;margin-top:10px}.stories{display:flex;gap:14px;overflow-x:auto;padding:12px 2px}.story{text-align:center;min-width:72px;font-size:12px}.story .anel{width:66px;height:66px;border-radius:50%;border:3px solid #16a34a;padding:3px;margin:auto;overflow:hidden}.story img,.story .avatar{width:100%;height:100%;border-radius:50%;object-fit:cover}.modal{position:fixed;inset:0;background:rgba(0,0,0,.9);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:20;padding:16px}.modal img,.modal video{max-width:100%;max-height:75vh}
 @media(max-width:650px){.wrap{flex-direction:column}nav{width:100%;display:flex;gap:6px;padding:8px}nav button{flex:1;text-align:center;padding:10px 2px;font-size:13px}}</style></head>
 <body><header><div class="logo">luuga</div><div class="search"><input id="busca" placeholder="Pesquisar"><button onclick="render()">GO</button></div><span id="meuAvatarWrap"></span></header>
 <div class="wrap"><nav><button class="active" onclick="aba('feed',this)">🏠 Início</button><button onclick="aba('amigos',this)">👥 Amigos</button><button onclick="aba('mensagens',this)">💬 Mensagens</button><button onclick="aba('perfil',this)">👤 Perfil</button></nav><main>
 
 <section id="feed">
+<div class="card"><b>Stories</b><div class="stories" id="stories"></div>
+<input type="file" id="arquivoStory" accept="image/*,video/*"><button class="btn" onclick="postarStory()">+ Postar story da galeria</button></div>
+
 <div class="card"><b>Criar post</b><textarea id="textoPost" placeholder="Escreva seu post... sem plágio"></textarea><button class="btn" onclick="postar()">Publicar post</button></div>
 <div class="card"><b>🎬 Postar vídeo longo</b><p class="small">Sem vídeo curto viciante. Só vídeo longo e criativo.</p><input id="tituloVideo" placeholder="Título do vídeo"><input type="file" id="arquivoVideo" accept="video/*"><div id="previa"></div><button class="btn" onclick="postarVideo()">Publicar vídeo</button><p class="small" id="statusVideo"></p></div>
 <div id="posts"></div></section>
 
 <section id="amigos" style="display:none"><h2>Amigos</h2><div id="listaAmigos"></div></section>
 <section id="mensagens" style="display:none"><h2>Mensagens</h2><div class="card"><b>Conversar com:</b><div id="listaChat"></div></div><div class="card"><b id="chatCom">Escolha um amigo</b><div class="chat" id="chatBox"></div><div class="linha"><input id="msgTexto" placeholder="Digite sua mensagem..."><button class="btn" onclick="enviarMsg()">Enviar</button></div></div></section>
-<section id="perfil" style="display:none"><h2>Meu perfil</h2><div class="card"><span id="avatarPerfilWrap"></span><p><b>Foto de perfil da galeria:</b></p><input type="file" accept="image/*" onchange="trocarFoto(event)"><p class="small">Ou emoji:</p><div id="emojis"></div><input id="nomeInput"><input id="usuarioInput"><button class="btn" onclick="salvarPerfil()">Salvar perfil</button></div></section>
+
+<section id="perfil" style="display:none"><h2>Meu perfil</h2><div class="card"><span id="avatarPerfilWrap"></span> <b id="meuNomePerfil"></b> <span class="selo">✓</span><p class="small">Criador do luuga • Conta verificada</p><p id="meusNumeros"></p>
+<p><b>Foto de perfil da galeria:</b></p><input type="file" accept="image/*" onchange="trocarFoto(event)">
+<p class="small">Ou emoji:</p><div id="emojis"></div><input id="nomeInput"><input id="usuarioInput"><button class="btn" onclick="salvarPerfil()">Salvar perfil</button></div></section>
 </main></div>
+
+<div class="modal" id="modalStory"><h3 id="storyNome"></h3><div id="storyConteudo"></div><br><button class="btn" onclick="fecharStory()">Fechar</button></div>
 
 <script>
 const $=id=>document.getElementById(id);
 let posts=JSON.parse(localStorage.getItem('luuga_posts')||'[]');if(!posts.length)posts=[{nome:'Ana',user:'@ana',emoji:'🐱',cor:'#ec4899',texto:'Oi! Primeiro post no luuga 💚',likes:12,comentarios:['Bem-vinda!']}];
 let amigos=JSON.parse(localStorage.getItem('luuga_amigos')||'null')||[{nome:'Ana',user:'@ana',emoji:'🐱',cor:'#ec4899',status:'amigo'},{nome:'Pedro',user:'@pedro',emoji:'🎮',cor:'#2563eb',status:'amigo'},{nome:'Maria',user:'@maria',emoji:'🌿',cor:'#16a34a',status:'nenhum'}];
-let meu=JSON.parse(localStorage.getItem('luuga_meu')||'{"nome":"Você","user":"@voce","emoji":"😀","cor":"#16a34a","foto":""}');
+let meu=JSON.parse(localStorage.getItem('luuga_meu')||'{"nome":"Você","user":"@voce","emoji":"😀","cor":"#16a34a","foto":""}');meu.verificado=true;
+let acompanhando=JSON.parse(localStorage.getItem('luuga_acompanhando')||'[]');
+let stories=JSON.parse(localStorage.getItem('luuga_stories')||'[]');
 let conversas=JSON.parse(localStorage.getItem('luuga_chats')||'{}');let amigoAtual='Ana';let videoEscolhido=null;
 
-/* SALVAR VÍDEO NO CELULAR */
 function abrirBanco(){return new Promise((ok,erro)=>{let r=indexedDB.open('luugaDB',1);r.onupgradeneeded=()=>r.result.createObjectStore('videos');r.onsuccess=()=>ok(r.result);r.onerror=()=>erro(r.error)})}
-async function salvarVideo(id,arquivo){let db=await abrirBanco();return new Promise(ok=>{let t=db.transaction('videos','readwrite');t.objectStore('videos').put(arquivo,id);t.oncomplete=ok})}
-async function pegarVideo(id){let db=await abrirBanco();return new Promise(ok=>{let q=db.transaction('videos').objectStore('videos').get(id);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}
+async function salvarArquivo(id,arquivo){let db=await abrirBanco();return new Promise(ok=>{let t=db.transaction('videos','readwrite');t.objectStore('videos').put(arquivo,id);t.oncomplete=ok})}
+async function pegarArquivo(id){let db=await abrirBanco();return new Promise(ok=>{let q=db.transaction('videos').objectStore('videos').get(id);q.onsuccess=()=>ok(q.result);q.onerror=()=>ok(null)})}
 
-$('arquivoVideo').onchange=e=>{videoEscolhido=e.target.files[0];if(videoEscolhido)$('previa').innerHTML='<video controls src="'+URL.createObjectURL(videoEscolhido)+'"></video><p class="small">'+videoEscolhido.name+'</p>'};
+function selo(p){return p.verificado?' <span class="selo" title="Verificado">✓</span>':''}
+function botaoAcompanhar(user,nome){if(user==meu.user)return '';let on=acompanhando.includes(user);return '<button class="btnAcomp '+(on?'on':'')+'" onclick="acompanhar(\''+user+'\')">'+(on?'Acompanhando ✓':'Acompanhar')+'</button>'}
+function acompanhar(user){if(acompanhando.includes(user))acompanhando=acompanhando.filter(u=>u!=user);else acompanhando.push(user);salvar();render()}
 
-async function postarVideo(){
- let titulo=$('tituloVideo').value.trim();
- if(!videoEscolhido)return alert('Escolhe um vídeo da galeria primeiro');
- if(!titulo)return alert('Escreve o título do vídeo');
- $('statusVideo').textContent='Salvando vídeo... espera';
- let id='v'+Date.now();
- try{await salvarVideo(id,videoEscolhido)}catch(e){return alert('Vídeo grande demais pra salvar nesse celular')}
- posts.unshift({nome:meu.nome,user:meu.user,emoji:meu.emoji,cor:meu.cor,foto:meu.foto,texto:'🎬 '+titulo,videoId:id,likes:0,comentarios:[]});
- salvar();$('tituloVideo').value='';$('arquivoVideo').value='';$('previa').innerHTML='';videoEscolhido=null;$('statusVideo').textContent='Vídeo salvo e publicado! 💚';render();
-}
+$('arquivoVideo').onchange=e=>{videoEscolhido=e.target.files[0];if(videoEscolhido)$('previa').innerHTML='<video controls src="'+URL.createObjectURL(videoEscolhido)+'"></video>'};
+async function postarVideo(){let titulo=$('tituloVideo').value.trim();if(!videoEscolhido)return alert('Escolhe um vídeo da galeria');if(!titulo)return alert('Escreve o título');$('statusVideo').textContent='Salvando...';let id='v'+Date.now();await salvarArquivo(id,videoEscolhido);posts.unshift({nome:meu.nome,user:meu.user,emoji:meu.emoji,cor:meu.cor,foto:meu.foto,verificado:true,texto:'🎬 '+titulo,videoId:id,likes:0,comentarios:[]});salvar();$('tituloVideo').value='';$('previa').innerHTML='';videoEscolhido=null;$('statusVideo').textContent='Vídeo salvo! 💚';render()}
+
+async function postarStory(){let f=$('arquivoStory').files[0];if(!f)return alert('Escolhe uma foto ou vídeo da galeria pro story');let id='s'+Date.now();await salvarArquivo(id,f);stories.unshift({id:id,nome:meu.nome,user:meu.user,emoji:meu.emoji,cor:meu.cor,foto:meu.foto,verificado:true,tipo:f.type});salvar();$('arquivoStory').value='';alert('Story postado!');render()}
+async function abrirStory(i){let s=stories[i];let arq=await pegarArquivo(s.id);if(!arq)return alert('Story não encontrado nesse celular');$('storyNome').innerHTML=s.nome+selo(s);$('storyConteudo').innerHTML=s.tipo.startsWith('video')?'<video controls autoplay src="'+URL.createObjectURL(arq)+'"></video>':'<img src="'+URL.createObjectURL(arq)+'">';$('modalStory').style.display='flex'}
+function fecharStory(){$('modalStory').style.display='none';$('storyConteudo').innerHTML=''}
 
 function avatarHTML(p,tam){tam=tam||44;if(p.foto)return '<img class="avatar" style="width:'+tam+'px;height:'+tam+'px" src="'+p.foto+'">';return '<span class="avatar" style="width:'+tam+'px;height:'+tam+'px;background:'+(p.cor||'#16a34a')+'">'+(p.emoji||'😀')+'</span>'}
-function attAvatar(){$('meuAvatarWrap').innerHTML=avatarHTML(meu,44);$('avatarPerfilWrap').innerHTML=avatarHTML(meu,90);$('nomeInput').value=meu.nome;$('usuarioInput').value=meu.user}
-function trocarFoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{meu.foto=r.result;localStorage.setItem('luuga_meu',JSON.stringify(meu));attAvatar();alert('Foto salva!')};r.readAsDataURL(f)}
+function attAvatar(){$('meuAvatarWrap').innerHTML=avatarHTML(meu,44);$('avatarPerfilWrap').innerHTML=avatarHTML(meu,90);$('nomeInput').value=meu.nome;$('usuarioInput').value=meu.user;$('meuNomePerfil').textContent=meu.nome+' '+meu.user;$('meusNumeros').innerHTML='<b>'+acompanhando.length+'</b> acompanhando • <b>'+posts.filter(p=>p.user==meu.user).length+'</b> posts'}
+function trocarFoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{meu.foto=r.result;localStorage.setItem('luuga_meu',JSON.stringify(meu));attAvatar();render();alert('Foto de perfil salva!')};r.readAsDataURL(f)}
 function aba(id,b){['feed','amigos','mensagens','perfil'].forEach(x=>$(x).style.display=x==id?'block':'none');document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderChat()}
-function salvar(){localStorage.setItem('luuga_posts',JSON.stringify(posts));localStorage.setItem('luuga_chats',JSON.stringify(conversas));localStorage.setItem('luuga_amigos',JSON.stringify(amigos))}
+function salvar(){localStorage.setItem('luuga_posts',JSON.stringify(posts));localStorage.setItem('luuga_chats',JSON.stringify(conversas));localStorage.setItem('luuga_amigos',JSON.stringify(amigos));localStorage.setItem('luuga_acompanhando',JSON.stringify(acompanhando));localStorage.setItem('luuga_stories',JSON.stringify(stories));localStorage.setItem('luuga_meu',JSON.stringify(meu))}
 
 async function render(){
+ $('stories').innerHTML='<div class="story"><div class="anel">'+avatarHTML(meu,56)+'</div>'+meu.nome+' <span class="selo">✓</span><br><span class="small">Seu story</span></div>'+stories.map((s,i)=>'<div class="story" onclick="abrirStory('+i+')"><div class="anel">'+avatarHTML(s,56)+'</div>'+s.nome+selo(s)+'</div>').join('');
  let q=$('busca').value.toLowerCase();
- $('posts').innerHTML=posts.filter(p=>p.texto.toLowerCase().includes(q)).map(p=>{let i=posts.indexOf(p);return '<div class="card">'+avatarHTML(p)+' <b>'+p.nome+'</b> <span class="small">'+p.user+' • Original ✓</span><p>'+p.texto+'</p>'+(p.videoId?'<div id="vid-'+p.videoId+'">Carregando vídeo salvo...</div>':'')+'<br><button class="btn2" onclick="curtir('+i+')">❤️ '+p.likes+'</button><button class="btn2" onclick="comentar('+i+')">💬 '+p.comentarios.length+'</button>'+p.comentarios.map(c=>'<p class="small">💬 '+c+'</p>').join('')+'</div>'}).join('');
- for(let p of posts){if(p.videoId){let arq=await pegarVideo(p.videoId);let caixa=$('vid-'+p.videoId);if(caixa&&arq)caixa.innerHTML='<video controls src="'+URL.createObjectURL(arq)+'"></video>';else if(caixa)caixa.innerHTML='<p class="small">Vídeo não encontrado nesse celular</p>'}}
- $('listaAmigos').innerHTML=amigos.map((a,i)=>'<div class="card">'+avatarHTML(a)+' <b>'+a.nome+'</b> '+a.user+'<br><br>'+(a.status=='amigo'?'<b style="color:#16a34a">Amigo ✓</b> <button class="btn" onclick="abrirChat(\''+a.nome+'\')">💬 Mensagem</button>':'<button class="btn" onclick="amigos['+i+'].status=\'amigo\';salvar();render()">+ Adicionar</button>')+'</div>').join('');
+ $('posts').innerHTML=posts.filter(p=>p.texto.toLowerCase().includes(q)).map(p=>{let i=posts.indexOf(p);return '<div class="card">'+avatarHTML(p)+' <b>'+p.nome+'</b>'+selo(p)+' <span class="small">'+p.user+'</span>'+botaoAcompanhar(p.user,p.nome)+'<p>'+p.texto+'</p>'+(p.videoId?'<div id="vid-'+p.videoId+'">Carregando vídeo...</div>':'')+'<br><button class="btn2" onclick="curtir('+i+')">❤️ '+p.likes+'</button><button class="btn2" onclick="comentar('+i+')">💬 '+p.comentarios.length+'</button>'+p.comentarios.map(c=>'<p class="small">💬 '+c+'</p>').join('')+'</div>'}).join('');
+ for(let p of posts){if(p.videoId){let arq=await pegarArquivo(p.videoId);let c=$('vid-'+p.videoId);if(c&&arq)c.innerHTML='<video controls src="'+URL.createObjectURL(arq)+'"></video>'}}
+ $('listaAmigos').innerHTML=amigos.map((a,i)=>'<div class="card">'+avatarHTML(a)+' <b>'+a.nome+'</b>'+selo(a)+' '+a.user+botaoAcompanhar(a.user,a.nome)+'<br><br>'+(a.status=='amigo'?'<b style="color:#16a34a">Amigo ✓</b> <button class="btn" onclick="abrirChat(\''+a.nome+'\')">💬 Mensagem</button>':'<button class="btn" onclick="amigos['+i+'].status=\'amigo\';salvar();render()">+ Adicionar</button>')+'</div>').join('');
  $('listaChat').innerHTML=amigos.filter(a=>a.status=='amigo').map(a=>'<button class="btn2" onclick="abrirChat(\''+a.nome+'\')">'+a.emoji+' '+a.nome+'</button>').join(' ');attAvatar();
 }
 function curtir(i){posts[i].likes++;salvar();render()}
 function abrirChat(n){amigoAtual=n;document.querySelectorAll('nav button')[2].click()}
 function renderChat(){$('chatCom').textContent='Conversando com '+amigoAtual;let msgs=conversas[amigoAtual]||[{de:'ele',texto:'Oi! Que legal o luuga 💚'}];conversas[amigoAtual]=msgs;$('chatBox').innerHTML=msgs.map(m=>'<div class="msg '+(m.de=='eu'?'eu':'ele')+'">'+m.texto+'</div>').join('');$('chatBox').scrollTop=99999}
 function enviarMsg(){let t=$('msgTexto').value.trim();if(!t)return;conversas[amigoAtual].push({de:'eu',texto:t});$('msgTexto').value='';salvar();renderChat();setTimeout(()=>{conversas[amigoAtual].push({de:'ele',texto:'Entendi! 😄'});salvar();renderChat()},900)}
-function postar(){let t=$('textoPost').value.trim();if(!t)return alert('Escreve alguma coisa');if(posts.some(p=>p.texto.toLowerCase()==t.toLowerCase()))return alert('Plágio detectado!');posts.unshift({nome:meu.nome,user:meu.user,emoji:meu.emoji,cor:meu.cor,foto:meu.foto,texto:t,likes:0,comentarios:[]});$('textoPost').value='';salvar();render();alert('Post salvo e publicado!')}
+function postar(){let t=$('textoPost').value.trim();if(!t)return alert('Escreve alguma coisa');if(posts.some(p=>p.texto.toLowerCase()==t.toLowerCase()))return alert('Plágio detectado!');posts.unshift({nome:meu.nome,user:meu.user,emoji:meu.emoji,cor:meu.cor,foto:meu.foto,verificado:true,texto:t,likes:0,comentarios:[]});$('textoPost').value='';salvar();render()}
 function comentar(i){let c=prompt('Comentário:');if(c){posts[i].comentarios.push(c);salvar();render()}}
-$('emojis').innerHTML=['😀','🐱','🐶','🎮','🚀','🌿','⭐','🔥'].map(e=>'<button class="btn2" onclick="meu.emoji=\''+e+'\';meu.foto=\'\';localStorage.setItem(\'luuga_meu\',JSON.stringify(meu));attAvatar()">'+e+'</button>').join(' ');
-function salvarPerfil(){meu.nome=$('nomeInput').value;meu.user=$('usuarioInput').value;localStorage.setItem('luuga_meu',JSON.stringify(meu));alert('Perfil salvo!');render()}
-render();
+$('emojis').innerHTML=['😀','🐱','🐶','🎮','🚀','🌿','⭐','🔥'].map(e=>'<button class="btn2" onclick="meu.emoji=\''+e+'\';meu.foto=\'\';salvar();attAvatar()">'+e+'</button>').join(' ');
+function salvarPerfil(){meu.nome=$('nomeInput').value;meu.user=$('usuarioInput').value;salvar();alert('Perfil salvo!');render()}
+salvar();render();
 </script></body></html>
