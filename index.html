@@ -3,7 +3,7 @@
 <style>*{box-sizing:border-box;font-family:Arial}body{margin:0;background:linear-gradient(180deg,#bfefff,#eafff3 45%,#c8f7ff);color:#07351c}header{display:flex;gap:8px;align-items:center;padding:10px;position:sticky;top:0;z-index:5;background:rgba(255,255,255,.6);backdrop-filter:blur(14px)}.logo{font-size:28px;font-weight:900;color:#07883a}.search{flex:1;display:flex;min-width:0}.search input{flex:1;min-width:0;padding:10px;border:1px solid #9adbb5;border-radius:20px 0 0 20px}.search button{background:#12a84b;color:#fff;border:0;padding:0 16px;font-weight:bold;border-radius:0 20px 20px 0}.wrap{max-width:1000px;margin:auto;padding:8px}nav{display:flex;gap:6px;overflow-x:auto;padding:8px 0}nav button{flex:1;min-width:82px;padding:11px 4px;border:1px solid #fff;border-radius:18px;background:rgba(255,255,255,.6);font-size:13px}nav button.active{background:#55d982;font-weight:bold}.card{border:1px solid #fff;border-radius:22px;padding:14px;margin-bottom:12px;background:rgba(255,255,255,.65);backdrop-filter:blur(14px)}.avatar{width:44px;height:44px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-size:22px;background:#16a34a;object-fit:cover;vertical-align:middle}input,textarea,select{width:100%;padding:12px;border:1px solid #a7dfc0;border-radius:16px;margin:8px 0}.btn{background:#0da34a;color:#fff;border:0;padding:12px 18px;font-weight:bold;border-radius:18px}.btn2{background:#fff;color:#07883a;border:1px solid #7ed6a3;padding:10px;margin:2px;border-radius:16px}.btnAcomp{background:#0da34a;color:#fff;border:0;padding:9px 14px;font-weight:bold;border-radius:16px;margin-left:8px}.btnAcomp.on{background:#e5e5e5;color:#111}.selo{display:inline-flex;width:18px;height:18px;border-radius:50%;background:#0ea5e9;color:#fff;align-items:center;justify-content:center;font-size:12px;font-weight:900}.small{color:#3d6b50;font-size:13px}.chat{height:300px;overflow:auto;padding:12px;background:#fff;border-radius:18px}.msg{max-width:75%;padding:10px;margin:8px 0;clear:both;border-radius:16px}.eu{background:#16a34a;color:#fff;float:right}.ele{background:#e5e5e5;float:left}.linha{display:flex;gap:8px}.linha input{flex:1}video,.fotoPost{width:100%;max-height:420px;background:#000;margin-top:10px;border-radius:18px;object-fit:cover}.stories{display:flex;gap:14px;overflow-x:auto;padding:12px 2px}.story{text-align:center;min-width:72px;font-size:12px}.anel{width:66px;height:66px;border-radius:50%;border:3px solid #16c95f;padding:3px;margin:auto;overflow:hidden;background:#fff}.anel img,.anel .avatar{width:100%;height:100%;border-radius:50%;object-fit:cover}.modal{position:fixed;inset:0;background:rgba(0,40,25,.95);color:#fff;display:none;align-items:center;justify-content:center;flex-direction:column;z-index:20;padding:16px}.modal img,.modal video{max-width:100%;max-height:70vh}.legendaStory{background:rgba(0,0,0,.65);color:#fff;padding:12px 18px;border-radius:16px;margin-top:10px;text-align:center;max-width:90%}.jogos{display:grid;grid-template-columns:1fr 1fr;gap:12px}.thumbJogo{height:130px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-size:64px;color:#fff;overflow:hidden}.thumbJogo img{width:100%;height:100%;object-fit:cover}
 #telaLogin{position:fixed;inset:0;z-index:50;background:linear-gradient(180deg,#7dd3fc,#bbf7d0 55%,#a5f3fc);display:flex;align-items:center;justify-content:center;padding:16px}.caixaLogin{width:100%;max-width:400px;background:rgba(255,255,255,.7);backdrop-filter:blur(16px);border:1px solid #fff;border-radius:28px;padding:24px;text-align:center}</style></head>
 <body>
-<div id="telaLogin"><div class="caixaLogin"><div style="font-size:52px;font-weight:900;color:#07883a">luuga 🌿</div><p class="small">Faça login para ter sua conta vinculada</p>
+<div id="telaLogin"><div class="caixaLogin"><div style="font-size:52px;font-weight:900;color:#07883a">luuga 🌿</div><p class="small" id="statusNuvem">☁️ Ligando no banco de dados...</p>
 <div id="formEntrar"><input id="loginUser" placeholder="@seuusuario"><input id="loginSenha" type="password" placeholder="Sua senha"><button class="btn" style="width:100%" onclick="entrar()">Entrar</button><p class="small">Não tem conta?</p><button class="btn2" style="width:100%" onclick="mostrarCadastro()">Criar conta</button></div>
 <div id="formCadastro" style="display:none"><input id="cadNome" placeholder="Seu nome"><input id="cadUser" placeholder="@seuusuario"><input id="cadSenha" type="password" placeholder="Crie uma senha"><button class="btn" style="width:100%" onclick="criarConta()">Criar minha conta</button><button class="btn2" style="width:100%" onclick="mostrarEntrar()">Já tenho conta</button></div>
 <p class="small" id="erroLogin" style="color:#dc2626"></p></div></div>
@@ -15,7 +15,7 @@
 
 <section id="feed"><div class="card"><b>Stories</b><div class="stories" id="stories"></div></div>
 <div class="card"><b>👀 Pessoas que você talvez conheça</b><div id="talvezConheca"></div></div>
-<button class="btn2" onclick="embaralhar()">🔀 Aleatório</button><div id="posts"></div></section>
+<button class="btn2" onclick="embaralhar()">🔀 Aleatório</button><button class="btn2" onclick="atualizarNuvem()">☁️ Atualizar</button><div id="posts"></div></section>
 
 <section id="jogos" style="display:none"><h2>🎮 Jogos</h2><div class="jogos" id="listaJogos"></div><div class="card" id="areaJogo" style="display:none"><h3 id="nomeJogo"></h3><p id="pontosJogo">Pontos: 0</p><button class="btn" style="font-size:34px;padding:28px" onclick="clicarJogo()">🫧</button><br><button class="btn2" onclick="document.getElementById('areaJogo').style.display='none'">Fechar</button></div></section>
 
@@ -43,6 +43,26 @@
 
 <script>
 function $(id){return document.getElementById(id)}
+var SUPA_URL='https://msbskzvltrduyytozwkk.supabase.co';
+var SUPA_KEY='sb_publishable_dnftn-jcMgtARPh7K9H2SQ_1nyuNnO3';
+var nuvemPronta=false;var timerNuvem=null;
+async function carregarNuvem(){
+try{
+var r=await fetch(SUPA_URL+'/rest/v1/luuga_dados?id=eq.geral&select=dados',{headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY}});
+var j=await r.json();
+if(j&&j[0]&&j[0].dados){var d=j[0].dados;
+if(d.contas)contas=d.contas;if(d.posts)posts=d.posts;if(d.foruns)foruns=d.foruns;if(d.comunidades)comunidades=d.comunidades;if(d.jogos)jogos=d.jogos;if(d.banidos)banidos=d.banidos;
+$('statusNuvem').textContent='☁️ Banco ligado! Todo mundo se vê agora.';
+}else{$('statusNuvem').textContent='☁️ Banco ligado! Seja o primeiro a criar conta.'}
+}catch(e){$('statusNuvem').textContent='⚠️ Sem internet pro banco, usando só esse celular.'}
+nuvemPronta=true;iniciarApp()}
+async function atualizarNuvem(){await carregarNuvem();render();alert('Atualizado da nuvem ☁️')}
+function enviarNuvem(){
+if(!nuvemPronta)return;clearTimeout(timerNuvem);
+timerNuvem=setTimeout(async function(){
+try{await fetch(SUPA_URL+'/rest/v1/luuga_dados',{method:'POST',headers:{apikey:SUPA_KEY,Authorization:'Bearer '+SUPA_KEY,'Content-Type':'application/json',Prefer:'resolution=merge-duplicates'},body:JSON.stringify({id:'geral',dados:{contas:contas,posts:posts,foruns:foruns,comunidades:comunidades,jogos:jogos,banidos:banidos},atualizado_em:new Date().toISOString()})})}catch(e){}
+},600)}
+
 var contas=JSON.parse(localStorage.getItem('luuga_contas')||'[]');
 var banidos=JSON.parse(localStorage.getItem('luuga_banidos')||'[]');
 var aparelhoBanido=localStorage.getItem('luuga_aparelho_banido')||'';
@@ -55,8 +75,8 @@ function criarConta(){var nome=$('cadNome').value.trim();var user=arrumarUser($(
 if(!nome||!user||senha.length<4){$('erroLogin').textContent='Preenche tudo, senha 4+';return}
 if(banidos.indexOf(user)>=0){$('erroLogin').textContent='Essa conta foi banida.';return}
 if(contas.some(function(c){return c.user==user})){$('erroLogin').textContent='Esse @ já existe';return}
-var conta={nome:nome,user:user,senha:senha,emoji:'😀',cor:'#16a34a',foto:'',verificado:(user=='@voce'||user=='@luuga'),restrito:aparelhoBanido=='sim'};
-contas.push(conta);localStorage.setItem('luuga_contas',JSON.stringify(contas));sessao=user;localStorage.setItem('luuga_sessao',sessao);iniciarApp();
+var conta={nome:nome,user:user,senha:senha,emoji:'😀',cor:'#16a34a',foto:'',verificado:(user=='@voce'||user=='@luuga'||user=='@nankka'||user=='@filipleme'||user=='@andreguedescartoon'),restrito:aparelhoBanido=='sim'};
+contas.push(conta);sessao=user;localStorage.setItem('luuga_sessao',sessao);salvar();iniciarApp();
 if(conta.restrito)alert('Conta criada com restrições, porque uma conta banida usou esse aparelho.')}
 function entrar(){var user=arrumarUser($('loginUser').value);var senha=$('loginSenha').value;var conta=contas.find(function(c){return c.user==user&&c.senha==senha});
 if(!conta||banidos.indexOf(user)>=0){$('erroLogin').textContent='Usuário/senha errados ou conta banida';return}
@@ -65,14 +85,14 @@ function sair(){localStorage.removeItem('luuga_sessao');location.reload()}
 function iniciarApp(){meu=contas.find(function(c){return c.user==sessao});if(!meu){$('telaLogin').style.display='flex';return}$('telaLogin').style.display='none';$('app').style.display='block';render()}
 
 var posts=JSON.parse(localStorage.getItem('luuga_posts')||'[]');
-if(!posts.length)posts=[{nome:'marina.verde',user:'@marina.verde',emoji:'🌿',cor:'#16a34a',verificado:true,texto:'Trilha linda 💧 #natureza',likes:1284,comentarios:['Lindo!']},{nome:'Pedro',user:'@pedro',emoji:'🎮',cor:'#2563eb',texto:'Fiz um jogo novo! #games',likes:42,comentarios:[]}];
+if(!posts.length)posts=[{nome:'marina.verde',user:'@marina.verde',emoji:'🌿',cor:'#16a34a',verificado:true,texto:'Trilha linda 💧 #natureza',likes:1284,comentarios:['Lindo!']}];
 var amigos=[{nome:'Ana',user:'@ana',emoji:'🐱',cor:'#ec4899',status:'amigo',comum:'12 amigos em comum'},{nome:'Pedro',user:'@pedro',emoji:'🎮',cor:'#2563eb',status:'amigo',comum:'Amigo da escola'},{nome:'Maria',user:'@maria',emoji:'🌿',cor:'#16a34a',status:'nenhum',comum:'Amiga de Ana e Pedro'},{nome:'Lucas',user:'@lucas',emoji:'🚀',cor:'#f59e0b',status:'nenhum',comum:'Segue @pedro'}];
 var acompanhando=JSON.parse(localStorage.getItem('luuga_acompanhando')||'[]');
 var stories=JSON.parse(localStorage.getItem('luuga_stories')||'[]');
 var conversas=JSON.parse(localStorage.getItem('luuga_chats')||'{}');
 var jogos=JSON.parse(localStorage.getItem('luuga_jogos')||'null')||[{titulo:'Bolha Frutiger',criador:'Pedro',emoji:'🫧',cor:'linear-gradient(135deg,#38bdf8,#22c55e)',jogadas:128}];
 var foruns=JSON.parse(localStorage.getItem('luuga_foruns')||'null')||[{titulo:'Qual jogo vocês gostam?',texto:'【entity-Minecraft¦canonical_name=Minecraft】',autor:'Pedro',comentarios:['Eu também!']}];
-var comunidades=JSON.parse(localStorage.getItem('luuga_comunidades')||'null')||[{nome:'Natureza 🌿',membros:128},{nome:'Games 🎮',membros:342}];
+var comunidades=JSON.parse(localStorage.getItem('luuga_comunidades')||'null')||[{nome:'Natureza 🌿',membros:128},{nome:'Games 🎮',membros:342},{nome:'nankka 👁️ Terror e ARGs',membros:1},{nome:'Filipe Leme 😂 Memes',membros:1},{nome:'André Guedes 🎨 Animação',membros:1}];
 var amigoAtual='Ana';var videoEscolhido=null;var thumbEscolhida=null;var pontos=0;
 function abrirBanco(){return new Promise(function(ok){var r=indexedDB.open('luugaDB',1);r.onupgradeneeded=function(){r.result.createObjectStore('videos')};r.onsuccess=function(){ok(r.result)}})}
 async function salvarArquivo(id,a){var db=await abrirBanco();return new Promise(function(ok){var t=db.transaction('videos','readwrite');t.objectStore('videos').put(a,id);t.oncomplete=ok})}
@@ -86,16 +106,12 @@ function mandarWhats(){window.open('https://wa.me/?text='+encodeURIComponent('Me
 function pesquisar(){var q=$('busca').value.trim().toLowerCase();if(!q){$('resultadoBusca').innerHTML='';render();return}var achadas=contas.concat(amigos).filter(function(a){return (a.nome+' '+a.user).toLowerCase().indexOf(q.replace('@',''))>=0});var html='<div class="card"><b>Contas</b>';achadas.forEach(function(a){html+='<p>'+avatarHTML(a)+' <b>'+a.nome+'</b>'+selo(a)+' '+a.user+botaoAcompanhar(a.user)+'</p>'});$('resultadoBusca').innerHTML=html+'</div>';render()}
 function podePostar(){if(meu.restrito){alert('Sua conta está com restrições e não pode publicar por enquanto.');return false}return true}
 function denunciar(i){var p=posts[i];if(p.user==meu.user)return alert('Você não pode denunciar seu próprio post');
-var motivo=prompt('Denunciar por quê? Digite: violencia, explicito, odio ou outro');
-if(!motivo)return;
-posts.splice(i,1);
-if(banidos.indexOf(p.user)<0)banidos.push(p.user);
-localStorage.setItem('luuga_aparelho_banido','sim');
-salvar();render();alert('Denúncia enviada. Conteúdo removido e conta '+p.user+' banida. Contas novas nesse aparelho entram com restrições.')}
+var motivo=prompt('Denunciar por quê? Digite: violencia, explicito, odio ou outro');if(!motivo)return;
+posts.splice(i,1);if(banidos.indexOf(p.user)<0)banidos.push(p.user);localStorage.setItem('luuga_aparelho_banido','sim');
+salvar();render();alert('Denúncia enviada. Conteúdo removido e conta '+p.user+' banida.')}
 async function postarVideo(){if(!podePostar())return;if($('hashtagVideo').value.indexOf('#')<0)return alert('Sem hashtag: suspensão de 1 semana');if(!videoEscolhido)return alert('Escolhe o vídeo');
-var ehTrend=$('ehTrend').value=='sim';
-var titulo=$('tituloVideo').value.trim();
-if(!ehTrend&&posts.some(function(p){return p.texto.toLowerCase().indexOf(titulo.toLowerCase())>=0&&titulo}))return alert('Parece plágio! Se for trend, marca Sim em É trend?');
+var ehTrend=$('ehTrend').value=='sim';var titulo=$('tituloVideo').value.trim();
+if(!ehTrend&&titulo&&posts.some(function(p){return p.texto.toLowerCase().indexOf(titulo.toLowerCase())>=0}))return alert('Parece plágio! Se for trend, marca Sim em É trend?');
 var id='v'+Date.now();await salvarArquivo(id,videoEscolhido);var thumbId='';if(thumbEscolhida){thumbId='t'+Date.now();await salvarArquivo(thumbId,thumbEscolhida)}
 posts.unshift({nome:meu.nome,user:meu.user,emoji:meu.emoji,cor:meu.cor,foto:meu.foto,verificado:meu.verificado,texto:'🎬 '+titulo+' '+$('hashtagVideo').value,videoId:id,thumbId:thumbId,trendInterno:ehTrend,likes:0,comentarios:[]});
 salvar();render();alert(ehTrend?'Vídeo de trend publicado, sem cair em plágio!':'Vídeo publicado!')}
@@ -112,17 +128,19 @@ function attAvatar(){$('meuAvatarWrap').innerHTML=avatarHTML(meu,44);$('avatarPe
 $('avisoRestricao').innerHTML=meu.restrito?'<div class="card" style="background:#fee2e2">⚠️ Conta com restrições</div>':''}
 function trocarFoto(e){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){meu.foto=r.result;salvar();render()};r.readAsDataURL(f)}
 function aba(id,b){['feed','jogos','comunidades','foruns','amigos','mensagens','perfil'].forEach(function(x){$(x).style.display=x==id?'block':'none'});document.querySelectorAll('nav button').forEach(function(x){x.classList.remove('active')});b.classList.add('active');renderChat()}
-function salvar(){localStorage.setItem('luuga_posts',JSON.stringify(posts));localStorage.setItem('luuga_acompanhando',JSON.stringify(acompanhando));localStorage.setItem('luuga_stories',JSON.stringify(stories));localStorage.setItem('luuga_chats',JSON.stringify(conversas));localStorage.setItem('luuga_jogos',JSON.stringify(jogos));localStorage.setItem('luuga_contas',JSON.stringify(contas));localStorage.setItem('luuga_foruns',JSON.stringify(foruns));localStorage.setItem('luuga_comunidades',JSON.stringify(comunidades));localStorage.setItem('luuga_banidos',JSON.stringify(banidos))}
+function salvar(){localStorage.setItem('luuga_posts',JSON.stringify(posts));localStorage.setItem('luuga_acompanhando',JSON.stringify(acompanhando));localStorage.setItem('luuga_stories',JSON.stringify(stories));localStorage.setItem('luuga_chats',JSON.stringify(conversas));localStorage.setItem('luuga_jogos',JSON.stringify(jogos));localStorage.setItem('luuga_contas',JSON.stringify(contas));localStorage.setItem('luuga_foruns',JSON.stringify(foruns));localStorage.setItem('luuga_comunidades',JSON.stringify(comunidades));localStorage.setItem('luuga_banidos',JSON.stringify(banidos));enviarNuvem()}
 async function render(){
 if(!meu)return;$('arquivoVideo').onchange=function(e){videoEscolhido=e.target.files[0]};$('thumbVideo').onchange=function(e){thumbEscolhida=e.target.files[0]};
 var sh='<div class="story"><div class="anel">'+avatarHTML(meu,56)+'</div>Seu story</div>';
 stories.forEach(function(s,i){sh+='<div class="story" onclick="abrirStory('+i+')"><div class="anel">'+avatarHTML(s,56)+'</div>'+s.nome+selo(s)+'</div>'});
 $('stories').innerHTML=sh;
-var sugestoes=amigos.filter(function(a){return a.status!='amigo'}).map(function(a){return '<p>'+avatarHTML(a)+' <b>'+a.nome+'</b> '+a.user+'<br><span class="small">'+a.comum+'</span>'+botaoAcompanhar(a.user)+'</p>'}).join('');
+var reais=contas.filter(function(c){return c.user!=meu.user}).map(function(a){return '<p>'+avatarHTML(a)+' <b>'+a.nome+'</b>'+selo(a)+' '+a.user+'<br><span class="small">Conta real no luuga ☁️</span>'+botaoAcompanhar(a.user)+'</p>'}).join('');
+var sugestoes=reais+amigos.filter(function(a){return a.status!='amigo'}).map(function(a){return '<p>'+avatarHTML(a)+' <b>'+a.nome+'</b> '+a.user+'<br><span class="small">'+a.comum+'</span>'+botaoAcompanhar(a.user)+'</p>'}).join('');
 $('talvezConheca').innerHTML=sugestoes;$('talvezConheca2').innerHTML=sugestoes;
 var q=$('busca').value.toLowerCase();var html='';
 posts.forEach(function(p,i){if(banidos.indexOf(p.user)>=0)return;if(p.texto.toLowerCase().indexOf(q)<0)return;
 html+='<div class="card">'+avatarHTML(p)+' <b>'+p.nome+'</b>'+selo(p)+' '+p.user+botaoAcompanhar(p.user)+'<p>'+p.texto+'</p>';
+if(p.fotoPost)html+='<img class="fotoPost" src="'+p.fotoPost+'">';
 if(p.fotoPostId)html+='<div id="fp-'+p.fotoPostId+'"></div>';if(p.thumbId)html+='<div id="th-'+p.thumbId+'"></div>';if(p.videoId)html+='<div id="vid-'+p.videoId+'"></div>';
 html+='<br><button class="btn2" onclick="curtir('+i+')">❤️ '+p.likes+'</button><button class="btn2" onclick="comentar('+i+')">💬 '+(p.comentarios?p.comentarios.length:0)+'</button><button class="btn2" onclick="denunciar('+i+')">🚩 Denunciar</button>';
 (p.comentarios||[]).forEach(function(c){html+='<p class="small">💬 '+c+'</p>'});html+='</div>'});
@@ -143,9 +161,11 @@ function curtir(i){posts[i].likes++;salvar();render()}
 function abrirChat(n){amigoAtual=n;document.querySelectorAll('nav button')[5].click()}
 function renderChat(){if(!meu)return;$('chatCom').textContent=amigoAtual;var m=conversas[amigoAtual]||[{de:'ele',texto:'Oi!'}];conversas[amigoAtual]=m;$('chatBox').innerHTML=m.map(function(x){return '<div class="msg '+(x.de=='eu'?'eu':'ele')+'">'+x.texto+'</div>'}).join('')}
 function enviarMsg(){var t=$('msgTexto').value.trim();if(!t)return;conversas[amigoAtual].push({de:'eu',texto:t});$('msgTexto').value='';salvar();renderChat()}
-async function postar(){if(!podePostar())return;var t=$('textoPost').value.trim();if(!t)return;var fotoId='';var f=$('fotoPost').files[0];if(f){fotoId='fp'+Date.now();await salvarArquivo(fotoId,f)}posts.unshift({nome:meu.nome,user:meu.user,emoji:meu.emoji,cor:meu.cor,foto:meu.foto,verificado:meu.verificado,texto:t,fotoPostId:fotoId,likes:0,comentarios:[]});$('textoPost').value='';salvar();render()}
-function comentar(i){var c=prompt('Comentário:');if(c){if(!posts[i].comentarios)posts[i].comentarios=[];posts[i].comentarios.push(c);salvar();render()}}
+async function postar(){if(!podePostar())return;var t=$('textoPost').value.trim();if(!t)return;var fotoPost='';var f=$('fotoPost').files[0];
+if(f){fotoPost=await new Promise(function(ok){var r=new FileReader();r.onload=function(){ok(r.result)};r.readAsDataURL(f)})}
+posts.unshift({nome:meu.nome,user:meu.user,emoji:meu.emoji,cor:meu.cor,foto:meu.foto,verificado:meu.verificado,texto:t,fotoPost:fotoPost,likes:0,comentarios:[]});$('textoPost').value='';salvar();render()}
+function comentar(i){var c=prompt('Comentário:');if(c){if(!posts[i].comentarios)posts[i].comentarios=[];posts[i].comentarios.push(meu.nome+': '+c);salvar();render()}}
 $('emojis').innerHTML='<button class="btn2" onclick="meu.emoji=\'😀\';meu.foto=\'\';salvar();attAvatar()">😀</button><button class="btn2" onclick="meu.emoji=\'🎮\';meu.foto=\'\';salvar();attAvatar()">🎮</button>';
 function salvarPerfil(){meu.nome=$('nomeInput').value;salvar();render()}
-iniciarApp();
+carregarNuvem();
 </script></body></html>
