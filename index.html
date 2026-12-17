@@ -80,6 +80,7 @@ function acompanhar(u){var i=acompanhando.indexOf(u);if(i>=0)acompanhando.splice
 function embaralhar(){posts.sort(function(){return Math.random()-.5});salvar();render()}
 function linkAmizade(){return location.origin+location.pathname+'?amizade='+meu.user}
 function mandarWhats(){window.open('https://wa.me/?text='+encodeURIComponent('Me adiciona no luuga '+linkAmizade()))}
+  async function mandarWhats(){var texto='Me adiciona no luuga '+linkAmizade();if(navigator.share){try{await navigator.share({title:'luuga',text:texto,url:linkAmizade()});return}catch(e){}}try{await navigator.clipboard.writeText(texto);alert('Link copiado! Cola onde quiser')}catch(e){prompt('Copia seu link:',texto)}}
 function pesquisar(){var q=$('busca').value.trim().toLowerCase();if(!q){$('resultadoBusca').innerHTML='';render();return}var achadas=contas.filter(function(a){return (a.nome+' '+a.user).toLowerCase().indexOf(q.replace('@',''))>=0});var html='<div class="card"><b>Contas</b>';if(!achadas.length)html+='<p class="small">Nenhuma conta encontrada</p>';achadas.forEach(function(a){html+='<p>'+avatarHTML(a)+' <b>'+a.nome+'</b>'+selo(a)+' '+a.user+botaoAcompanhar(a.user)+'</p>'});$('resultadoBusca').innerHTML=html+'</div>';render()}
 function podePostar(){if(meu.restrito){alert('Sua conta está com restrições e não pode publicar por enquanto.');return false}return true}
 function apagarPost(i){if(!confirm('Apagar esse post pra todo mundo?'))return;posts.splice(i,1);salvar();render();alert('Post apagado 🗑️')}
